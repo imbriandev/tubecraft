@@ -1,0 +1,28 @@
+# Publish only the library and its reviewed documentation/tests.
+# Channel data, drafts, local tools, and new files stay private by default.
+*
+!*/
+!/.gitignore
+!/README.md
+!/PLAYBOOK.md
+!/AGENTS.md
+!/GLOSSARY.md
+!/docs/BACKLOG.md
+!/docs/skill-migration.md
+!/docs/skill-migration.json
+!/tests/test_*.py
+!/tests/routing-cases.md
+!/.github/workflows/checks.yml
+!/.agents/skills/tubecraft/**
+!/.agents/skills/tubecraft-*/**
+
+# Never include generated files or credentials, including inside allowed skills.
+__pycache__/
+*.py[cod]
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json

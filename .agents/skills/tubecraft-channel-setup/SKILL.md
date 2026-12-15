@@ -1,0 +1,16 @@
+---
+name: tubecraft-channel-setup
+description: "Set up or update a YouTube channel's TubeCraft writing profile from real reference transcripts: voice anchor, structure template, rotation log, and retention memory. Use for channel-style onboarding, learning a channel's writing identity, or creating its approved script profile."
+---
+
+# TubeCraft Channel Setup
+
+1. Read [scope and authority](../tubecraft/references/scope-and-authority.md), [setup procedure](references/channel-setup.md), and the [profile template](assets/channel-profile-template.md). Explain that this configures writing only, not a YouTube account. Keep the source procedure's six-question limit, one question per message; skip answers already supplied.
+2. Establish name/code, visible-host choice, language, output mode/model, target length, and references. If the channel is explicitly Fiction, record that default; ask for content kind only when unresolved and material, within the same intake budget. A per-video explicit choice can override the default.
+3. Obtain at least two complete real transcripts. Follow the source method's reference selection and outlier evidence; use pasted transcripts when tools are unavailable. Stop before profile creation if required transcripts are missing. A fiction channel still needs a real spoken voice sample.
+4. Read [Voice](../tubecraft-voice/SKILL.md), the relevant [structures](../tubecraft/references/structures.md), and [retention mechanics](../tubecraft/references/retention-mechanics.md). Extract shared register and structure rather than copyable lines. Show the learned voice, shape, assumptions, and method conflicts for user confirmation. Visible hosts also require [host persona](../tubecraft/references/host-persona.md); fiction follows [fiction applicability](../tubecraft/references/fiction.md).
+5. Propose the source procedure's niche/viewer/tone/main-format choices, Creative approvals under [user control](../tubecraft/references/scope-and-authority.md#user-control), and approved channel rules. Retain the output mode/model in the profile. Keep unknowns marked unknown. Read [length](../tubecraft/references/length.md) and [output modes](../tubecraft/references/output-modes.md) where intake requires them. For Vidrush, also read [Vidrush](../tubecraft/references/vidrush.md).
+6. Show the proposed file list under the user's project-root `channels/<CODE>/` and wait for approval before writing; ask again before overwrite. Create `CHANNEL-PROFILE.md`, `STRUCTURE-TEMPLATE.md`, `ROTATION-LOG.md` using the [rotation log format](../tubecraft/references/rotation.md), and `RETENTION-LESSONS.md` with Approved rules and Dated lessons initially “none yet”. With no file tools, print the combined `CHANNEL-<CODE>.md` and state that nothing was saved.
+7. Hand off the channel-start prompt, retention-memory loop, and destination-dependent CTA rule. List actual questions, transcripts read, skipped operations, and written files. Lessons and promotion of 3+ consistent lessons to a rule require approval; method updates never replace channel files.
+
+**Done:** the user has approved the learned profile and either approved saved files or an explicitly unsaved combined deliverable. Reference analysis alone is not a completed setup.
