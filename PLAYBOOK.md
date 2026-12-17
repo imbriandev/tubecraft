@@ -26,7 +26,7 @@ If your assistant already discovers the skills, a normal request mentioning Tube
 
 Have these ready where possible:
 
-- Channel name and a short, 2–4-letter code.
+- Channel name and a readable lowercase slug, e.g. `midnight-stories` or `calm-woodshop` (1–63 ASCII letters/digits with single hyphens between groups). Existing short codes such as `MNS` and `FIN` still work unchanged; see [channel-code rules](.agents/skills/tubecraft-channel-setup/references/channel-setup.md#channel-codes-and-paths).
 - Niche, publishing language, and typical narration length in words.
 - Content kind: Factual, Fiction, or explicitly Mixed.
 - Speaker: unseen narrator, visible creator, AI avatar, or a mix.
@@ -42,7 +42,7 @@ Choose references that share the register you want. They teach voice and structu
 Use TubeCraft channel setup to build my channel's writing profile.
 
 Channel name: Midnight Stories
-Channel code: MNS
+Channel code: midnight-stories
 Niche: mystery and suspense stories
 Content kind: Fiction
 Publishing language: English
@@ -65,21 +65,21 @@ Check that the proposed voice sounds right, the intended viewer makes sense, and
 
 ```text
 I approve this profile and the proposed file list.
-Create the four files under channels/MNS/.
+Create the four files under channels/midnight-stories/.
 Do not overwrite existing files; ask if any already exist.
 ```
 
 The channel folder contains:
 
 ```text
-channels/MNS/
+channels/midnight-stories/
   CHANNEL-PROFILE.md
   STRUCTURE-TEMPLATE.md
   ROTATION-LOG.md
   RETENTION-LESSONS.md
 ```
 
-These hold identity/voice, structure, previous-video patterns, and retention learning. Each channel gets its own folder. When file writing is unavailable, request the combined `CHANNEL-MNS.md` and save it yourself; printed text is not an automatically saved profile.
+These hold identity/voice, structure, previous-video patterns, and retention learning. Each channel gets its own folder. When file writing is unavailable, request the combined `CHANNEL-midnight-stories.md` and save it yourself; printed text is not an automatically saved profile.
 
 ## 3. Start a Video
 
@@ -96,7 +96,7 @@ With the default **Outline only** policy, the agent selects an evidence-backed o
 Use a longer request only when this video differs from the defaults:
 
 ```text
-Use TubeCraft for a new video on MNS. Read all four channel files first.
+Use TubeCraft for a new video on midnight-stories. Read all four channel files first.
 
 Premise: A night-shift guard receives letters from his future self.
 Target length: 2,500 narration words
@@ -153,7 +153,7 @@ An explicit per-video choice overrides the channel default. A real place name do
 | --- | --- | --- |
 | Direction + outline | Agent selects direction/title/hook and presents viewer, promise, payoff, emotional beats, and budgets | “I approve this outline. Draft the script within the agreed word budget.” |
 | Draft + review | Agent drafts, runs Greenlight, makes one authorized local repair round, then rechecks the actual changes | No routine repair-selection prompt; material changes or missing essentials return to you |
-| Delivery | Agent reports the exact candidate, final narration count, verdict, and remaining gaps | Optionally authorize a destination, e.g. “Save this passed candidate to drafts/MNS/video-001.md. Do not overwrite an existing file.” |
+| Delivery | Agent reports the exact candidate, final narration count, verdict, and remaining gaps | Optionally authorize a destination, e.g. “Save this passed candidate to drafts/midnight-stories/video-001.md. Do not overwrite an existing file.” |
 | Rotation | Agent proposes the entry outside narration | Approve before appending it |
 
 `Manual choices` restores unranked creative alternatives and approval for each repair pass. A review-only request reports findings without editing; an outline/research-only request does not expand into a full video merely because its outline was approved. Agent choices and repairs do not earn E1's human-review point.
@@ -177,7 +177,7 @@ A scanner result alone cannot earn PASS. A script pass does not certify a finish
 Once the exact candidate has passed:
 
 ```text
-Package the passed candidate [file or revision] for MNS using TubeCraft.
+Package the passed candidate [file or revision] for midnight-stories using TubeCraft.
 
 Reuse the selected working title if it still fits the passed script.
 Otherwise follow my Creative approvals policy for title selection.
@@ -225,7 +225,7 @@ Review the assembled complete candidate before calling it final.
 After publication, typically 2–3 days later, supply the actual retention graph, view count, runtime, and matching script. For uncertain or low-view data, expect cautious conclusions rather than universal rules.
 
 ```text
-Use tubecraft-retention-coaching for this MNS video.
+Use tubecraft-retention-coaching for this midnight-stories video.
 
 Video: [title or URL]
 Published: [date]

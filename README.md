@@ -62,7 +62,7 @@ Traditional output includes editor cues. Vidrush uses clean narration plus separ
 
 Keep the 11 TubeCraft directories together: task skills share references through sibling-relative links. Skills use portable `name` and `description` frontmatter. Native discovery and slash commands depend on your application and configuration; the Skills CLI handles installation, but this repository does not install adapters or guarantee invocation in every agent. If they are unavailable, ask the assistant to read the selected `SKILL.md` and its linked files directly. New skills may require the application's reload/new-session discovery step.
 
-Channel files live under the working project's `channels/<CODE>/`, outside replaceable skill assets. Nothing is automatically saved, logged, or published. No existing channel data is required just to inspect the method; profile creation requires real reference transcripts.
+Channel files live under the working project's `channels/<CODE>/`, outside replaceable skill assets. New channel codes can be readable lowercase slugs such as `calm-woodshop` (1–63 ASCII characters); existing short codes keep their exact spelling and case. See [channel-code rules](.agents/skills/tubecraft-channel-setup/references/channel-setup.md#channel-codes-and-paths). Nothing is automatically saved, logged, or published. No existing channel data is required just to inspect the method; profile creation requires real reference transcripts.
 
 ## Publishing privacy
 

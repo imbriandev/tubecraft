@@ -142,7 +142,9 @@ class SkillPackaging(unittest.TestCase):
         self.assertIn('## Spoken voice anchor', template)
         pointers = re.findall(r'\[[^\]\n]*\]\(([^)\n]+)\)', template)
         pointers += re.findall(r'`((?:\.\.?/)[^`\s]+\.(?:md|py))`', template)
-        for destination in [ROOT / 'channels/HST/CHANNEL-PROFILE.md', ROOT / 'CHANNEL-HST.md']:
+        for destination in [ROOT / 'channels/HST/CHANNEL-PROFILE.md', ROOT / 'CHANNEL-HST.md',
+                            ROOT / 'channels/calm-woodshop/CHANNEL-PROFILE.md',
+                            ROOT / 'CHANNEL-calm-woodshop.md']:
             for pointer in pointers:
                 if re.match(r'^(?:https?://|mailto:|#)', pointer):
                     continue
@@ -221,6 +223,50 @@ class SkillPackaging(unittest.TestCase):
         playbook = (ROOT / 'PLAYBOOK.md').read_text()
         self.assertIn('Viết script cho FIN về lãi kép.', playbook)
         self.assertIn('Manual choices', playbook)
+
+    def test_documented_channel_slug_contract(self):
+        setup = (SKILLS / 'tubecraft-channel-setup/references/channel-setup.md').read_text()
+        rules = setup.split('### Channel codes and paths\n', 1)[1].split('\n## Step 2.', 1)[0]
+        pattern = re.search(r'matching `([^`]+)`', rules)[1]
+        self.assertIn('1–63 ASCII characters', rules)
+
+        def valid_slug(code):
+            return 1 <= len(code) <= 63 and re.fullmatch(pattern, code) is not None
+
+        for code in ['a', 'hist', 'calm-woodshop', 'channel-2026', 'a' * 63]:
+            with self.subTest(code=code):
+                self.assertTrue(valid_slug(code))
+        for code in ['', 'a' * 64, '-channel', 'channel-', 'calm--woodshop', 'calm woodshop',
+                     'Calm-Woodshop', 'calm_woodshop', '.', '..', '../channel',
+                     '/tmp/channel', 'channel/other', 'channel\\other', 'kênh',
+                     'channel\n', 'channel\x00']:
+            with self.subTest(code=code):
+                self.assertFalse(valid_slug(code))
+        self.assertIn('2–4 ASCII letters such as `MNS`, `FIN`, or `hist` remain valid', rules)
+        for boundary in ['Preserve their exact spelling and case',
+                         'Never lowercase, rename, or migrate an existing channel automatically',
+                         'obtain confirmation before using it',
+                         "inside the user's project-root `channels/` directory",
+                         'including when symlinks are present', 'case-only collisions',
+                         'CHANNEL-calm-woodshop.md', 'does not need to be shortened']:
+            self.assertIn(boundary, rules)
+
+    def test_channel_slug_guidance_is_consistent(self):
+        entry = (SKILLS / 'tubecraft-channel-setup/SKILL.md').read_text()
+        self.assertIn('channel-setup.md#channel-codes-and-paths', entry)
+        for path in [SKILLS / 'tubecraft-channel-setup/references/channel-setup.md',
+                     SKILLS / 'tubecraft-channel-setup/assets/channel-profile-template.md',
+                     ROOT / 'PLAYBOOK.md', ROOT / 'README.md']:
+            with self.subTest(path=path):
+                text = path.read_text()
+                self.assertIn('calm-woodshop', text)
+                self.assertIn('1–63', text)
+                self.assertNotRegex(text, r'2[-–]4[- ]letter code|Code \(2-4 letters')
+        playbook = (ROOT / 'PLAYBOOK.md').read_text()
+        for example in ['Channel code: midnight-stories', 'channels/midnight-stories/',
+                        'CHANNEL-midnight-stories.md', 'new video on midnight-stories',
+                        'for midnight-stories using TubeCraft']:
+            self.assertIn(example, playbook)
 
     def test_long_form_preserves_emotional_arc_not_joke_quota(self):
         long_form = (SKILLS / 'tubecraft/references/long-form.md').read_text()

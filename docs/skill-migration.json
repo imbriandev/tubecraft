@@ -6,7 +6,7 @@
     {"path": ".agents/skills/tubecraft-brainstorm/references/audience-and-brainstorm.md", "sha256": "bb2717d91d55478bc2e1e19ca78752719e7a20ac8e81e77b43a0eca4534344a6"},
     {"path": ".agents/skills/tubecraft-authenticity/references/authenticity.md", "sha256": "54450e6e197e5fd4a67b790078f9722118410d613b22879ff22ee36e4c0dd8e4"},
     {"path": ".agents/skills/tubecraft/references/celebrity-documentary.md", "sha256": "d73e26cedcf573f6adc37a94e87b6d8077407389e68aaa3ac285e88b1227e635"},
-    {"path": ".agents/skills/tubecraft-channel-setup/references/channel-setup.md", "sha256": "aae781db935178d5df6245661f856f7fee916ca7d35f0b7bcf3ee89b0ace16a6"},
+    {"path": ".agents/skills/tubecraft-channel-setup/references/channel-setup.md", "sha256": "34e4cd747f6f1a2bceeafb67c9dbae2ad0b8d35ce45a053bca168926713fabfa"},
     {"path": ".agents/skills/tubecraft/references/workflow-agreement.md", "sha256": "a54a58f3adf777959b95a426aaf61446f747bed318cb838435917460d34aaaad"},
     {"path": ".agents/skills/tubecraft/references/output-modes.md", "sha256": "cef7a876fb28f5ab19603440197a40bb1bec7642568c7698b4edcd3c6222c81b"},
     {"path": ".agents/skills/tubecraft/references/anti-slop.md", "sha256": "c59e77021f405ac3d7f6c301406dcf65d656af92f3805eed17580ddda6c77d8e"},
@@ -46,6 +46,6 @@
     {"path": ".agents/skills/tubecraft/references/rotation.md", "sha256": "372fbfed32478943ece52ed9362fdb4ce2ae7735d6e1437a0faf62d276bb30e7"},
     {"path": ".agents/skills/tubecraft/references/visual-scripting.md", "sha256": "818a605b94e8142e0387c7bb24503cdba0bcf26acb4bdfede3e76fd399ffa3b4"},
     {"path": ".agents/skills/tubecraft-voice/references/voice-anchoring.md", "sha256": "1eb0f823ae0ce6346c37513e4ffe55c3d8056eeeaa80eafbfdfa284d8baaea53"},
-    {"path": ".agents/skills/tubecraft-channel-setup/assets/channel-profile-template.md", "sha256": "0986781f90cab2c9d59b8344ae4eb4e6a13ca715a48688cb0a98c7e1111b5220"}
+    {"path": ".agents/skills/tubecraft-channel-setup/assets/channel-profile-template.md", "sha256": "22663c4e8272bf62f004dd528d391aff62955347ad95f60890c5b49a585fce83"}
   ]
 }

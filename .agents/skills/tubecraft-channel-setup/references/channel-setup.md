@@ -24,12 +24,19 @@ If the user already has a filled `CHANNEL-PROFILE.md` from v5.2, offer to carry 
 
 Skip any the user already answered.
 
-1. **Channel name, and a 2-4 letter code.** Suggest a code if they leave it blank. It names the folder: `channels/<CODE>/`.
+1. **Channel name, and a readable channel code (slug).** Suggest a slug such as `midnight-stories` or `calm-woodshop` if they leave it blank. It names the folder: `channels/<CODE>/`. Follow the channel-code rules below; keep an existing short code unchanged.
 2. **Who speaks on screen?** An unseen narrator (classic faceless), or a host the viewer sees: an AI avatar, you on camera, or a mix. A host means **host mode** (below). If the niche is money, health, law or politics and the host is an AI avatar, say once, before going on: the host can analyse and give a labelled opinion, but never advice or instructions (see the policy lines in `../../tubecraft/references/host-persona.md`).
 3. **Publishing language.**
 4. **Output mode:** Traditional (cues for an editor), or Vidrush or an avatar tool (clean narration only). For Vidrush, also note which model (Deep Video V2, v1 Pro, Mini or Persona I), because each takes a different script length.
 5. **Typical video length.** Offer the rows of the Word Count table in `../../tubecraft/references/length.md` (STEP 7), or the Talking Point Density table for Vidrush. Store it as a word range.
 6. **References:** 2-3 channels, or 3-5 video links, or 3-5 pasted transcripts. Tell the user: one style only (a mixed channel can give one on-camera and one voiceover reference in the same register), videos that clearly did well for their channel, in the publishing language (never a translated transcript), and narration that sounds like a person talking. In host mode, AI avatar videos are fine references.
+
+### Channel codes and paths
+
+- **New codes:** use a lowercase kebab-case slug, 1–63 ASCII characters, matching `^[a-z0-9]+(-[a-z0-9]+)*$`. Letters and digits may be separated by single hyphens; no spaces, dots, slashes, underscores, leading/trailing hyphens, or repeated hyphens. The channel's display name is separate and may contain spaces or non-ASCII text.
+- **Existing short codes:** 2–4 ASCII letters such as `MNS`, `FIN`, or `hist` remain valid. Preserve their exact spelling and case in the profile, folder, prompts, and combined fallback filename. Never lowercase, rename, or migrate an existing channel automatically; a rename requires a separate explicit request and approval.
+- **Validate before file access:** treat `<CODE>` as one folder/filename component, never as a path. If a supplied code fits neither rule, propose a valid slug and obtain confirmation before using it; do not silently normalize it. Keep resolved channel paths inside the user's project-root `channels/` directory, including when symlinks are present. Check for existing folders and case-only collisions before creating files; stop and ask rather than merge channels or overwrite data.
+- Use the same approved code everywhere: `channels/calm-woodshop/`, `CHANNEL-calm-woodshop.md`, and "Write a script for calm-woodshop: [topic]." An externally supplied code uses these same rules and does not need to be shortened.
 
 ## Step 2. Get the transcripts
 

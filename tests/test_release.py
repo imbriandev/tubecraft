@@ -21,6 +21,8 @@ class PublishingPrivacy(unittest.TestCase):
                        (ROOT / '.agents/skills').glob('tubecraft*/**/*') if path.is_file()
                        and '__pycache__' not in path.parts]
             private = ['channels/ABC/CHANNEL-PROFILE.md', 'drafts/ABC/script.md',
+                       'channels/calm-woodshop/CHANNEL-PROFILE.md',
+                       'drafts/calm-woodshop/script.md',
                        'transcripts/reference.txt', '.env', '.env.local', 'credentials.json',
                        '.agents/skills/grilling/SKILL.md',
                        '.agents/skills/writing-for-agents/SKILL.md',
