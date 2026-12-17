@@ -6,7 +6,7 @@ Channel Setup fills this in for you and saves it as `channels/<CODE>/CHANNEL-PRO
 ## Channel
 
 - Name and URL:
-- Code (2-4 letters, names the folder):
+- Code (new: lowercase kebab-case slug, 1–63 ASCII characters, e.g. calm-woodshop; existing short codes keep their exact spelling and case; names the folder):
 - Niche:
 - Content kind: Factual / Fiction / Mixed (state the factual/story boundary for Mixed):
 - Publishing language:
